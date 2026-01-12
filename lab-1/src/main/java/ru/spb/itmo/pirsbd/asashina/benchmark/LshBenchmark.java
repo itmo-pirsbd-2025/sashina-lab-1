@@ -18,11 +18,17 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 @State(Scope.Thread)
-public class LSHBenchmark {
+@BenchmarkMode(Mode.AverageTime)
+@OutputTimeUnit(TimeUnit.MILLISECONDS)
+@Warmup(iterations = 3, time = 1)
+@Measurement(iterations = 10, time = 1)
+@Fork(value = 2, warmups = 1)
+public class LshBenchmark {
 
     private static final int K = 8;
     private static final int RESOLUTION = 100;
     private static final int BANDS = 20;
+    private static final int N = 10;
 
     private static final EasyRandom EASY_RANDOM = new EasyRandom(
             new EasyRandomParameters()
@@ -52,74 +58,50 @@ public class LSHBenchmark {
     }
 
     @Benchmark
-    @BenchmarkMode(Mode.AverageTime)
-    @OutputTimeUnit(TimeUnit.MILLISECONDS)
-    @Warmup(iterations = 3, time = 1)
-    @Measurement(iterations = 10, time = 1)
-    @Fork(value = 2, warmups = 1)
     public void insertSevenHundredRandomDataV1(Blackhole blackhole) {
         var processor = new SimilarSentencesProcessorV1(data, K, RESOLUTION, BANDS);
-        blackhole.consume(processor);
+        var result = processor.getFirstNSimilarSentences(N);
+        blackhole.consume(result);
     }
 
     @Benchmark
-    @BenchmarkMode(Mode.AverageTime)
-    @OutputTimeUnit(TimeUnit.MILLISECONDS)
-    @Warmup(iterations = 3, time = 1)
-    @Measurement(iterations = 10, time = 1)
-    @Fork(value = 2, warmups = 1)
     public void insertFiveHundredRandomDataV1(Blackhole blackhole) {
         var processor = new SimilarSentencesProcessorV1(data, K, RESOLUTION, BANDS);
-        blackhole.consume(processor);
+        var result = processor.getFirstNSimilarSentences(N);
+        blackhole.consume(result);
     }
 
     @Benchmark
-    @BenchmarkMode(Mode.AverageTime)
-    @OutputTimeUnit(TimeUnit.MILLISECONDS)
-    @Warmup(iterations = 3, time = 1)
-    @Measurement(iterations = 10, time = 1)
-    @Fork(value = 2, warmups = 1)
     public void insertTwoHundredRandomDataV1(Blackhole blackhole) {
         var processor = new SimilarSentencesProcessorV1(data, K, RESOLUTION, BANDS);
-        blackhole.consume(processor);
+        var result = processor.getFirstNSimilarSentences(N);
+        blackhole.consume(result);
     }
 
     @Benchmark
-    @BenchmarkMode(Mode.AverageTime)
-    @OutputTimeUnit(TimeUnit.MILLISECONDS)
-    @Warmup(iterations = 3, time = 1)
-    @Measurement(iterations = 10, time = 1)
-    @Fork(value = 2, warmups = 1)
     public void insertSevenHundredRandomDataV2(Blackhole blackhole) {
         var processor = new SimilarSentencesProcessorV2(data, K, RESOLUTION, BANDS);
-        blackhole.consume(processor);
+        var result = processor.getFirstNSimilarSentences(N);
+        blackhole.consume(result);
     }
 
     @Benchmark
-    @BenchmarkMode(Mode.AverageTime)
-    @OutputTimeUnit(TimeUnit.MILLISECONDS)
-    @Warmup(iterations = 3, time = 1)
-    @Measurement(iterations = 10, time = 1)
-    @Fork(value = 2, warmups = 1)
     public void insertFiveHundredRandomDataV2(Blackhole blackhole) {
         var processor = new SimilarSentencesProcessorV2(data, K, RESOLUTION, BANDS);
-        blackhole.consume(processor);
+        var result = processor.getFirstNSimilarSentences(N);
+        blackhole.consume(result);
     }
 
     @Benchmark
-    @BenchmarkMode(Mode.AverageTime)
-    @OutputTimeUnit(TimeUnit.MILLISECONDS)
-    @Warmup(iterations = 3, time = 1)
-    @Measurement(iterations = 10, time = 1)
-    @Fork(value = 2, warmups = 1)
     public void insertTwoHundredRandomDataV2(Blackhole blackhole) {
         var processor = new SimilarSentencesProcessorV2(data, K, RESOLUTION, BANDS);
-        blackhole.consume(processor);
+        var result = processor.getFirstNSimilarSentences(10);
+        blackhole.consume(result);
     }
 
     public static void main(String[] args) throws RunnerException {
         Options opt = new OptionsBuilder()
-                .include(LSHBenchmark.class.getSimpleName())
+                .include(LshBenchmark.class.getSimpleName())
                 .build();
         new Runner(opt).run();
     }

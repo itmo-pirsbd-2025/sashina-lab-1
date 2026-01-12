@@ -6,24 +6,27 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import static ru.spb.itmo.pirsbd.asashina.utils.LSHUtils.*;
+import static ru.spb.itmo.pirsbd.asashina.utils.LshUtils.*;
 
-public class SimilarSentencesProcessorV1 {
+public final class SimilarSentencesProcessorV1 {
 
     private static final int DEFAULT_K_VALUE = 2;
     private static final int DEFAULT_BANDS_VALUE = 5;
     private static final int DEFAULT_RESOLUTION_VALUE = 10;
 
+    private final int k;
+    private final int bands;
+    private final int resolution;
     private final Set<String> sentences;
     private final List<Pair<Integer, Integer>> candidateList = new ArrayList<>();
 
-    private int k = DEFAULT_K_VALUE;
-    private int bands = DEFAULT_BANDS_VALUE;
-    private int resolution = DEFAULT_RESOLUTION_VALUE;
+    private boolean hasResult = false;
 
     public SimilarSentencesProcessorV1(Set<String> sentences) {
         this.sentences = sentences;
-        findCandidates();
+        this.k = DEFAULT_K_VALUE;
+        this.bands = DEFAULT_BANDS_VALUE;
+        this.resolution = DEFAULT_RESOLUTION_VALUE;
     }
 
     public SimilarSentencesProcessorV1(Set<String> sentences, int k, int resolution, int bands) {
@@ -31,10 +34,13 @@ public class SimilarSentencesProcessorV1 {
         this.k = k;
         this.resolution = resolution;
         this.bands = bands;
-        findCandidates();
     }
 
     public List<Pair<Integer, Integer>> getFirstNSimilarSentences(int n) {
+        if (!hasResult) {
+            findCandidates();
+            hasResult = true;
+        }
         return candidateList.subList(0, Math.min(n, candidateList.size()));
     }
 
@@ -55,7 +61,7 @@ public class SimilarSentencesProcessorV1 {
             signatures[i] = getSignatureV1(minhashArray, shinglesArray[i]);
         }
 
-        var lsh = new LSHV1(bands);
+        var lsh = new LshV1(bands);
         for (var signature : signatures) {
             lsh.addHash(signature);
         }

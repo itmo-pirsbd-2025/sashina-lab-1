@@ -5,13 +5,13 @@ import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class LSHV2 {
+public class LshV2 {
 
     private final int bandsNumber;
     private final List<Map<String, IntList>> buckets;
     private int counter;
 
-    public LSHV2(int bandsNumber) {
+    public LshV2(int bandsNumber) {
         this.bandsNumber = bandsNumber;
         this.buckets = new ArrayList<>();
         for (var i = 0; i < bandsNumber; i++) {

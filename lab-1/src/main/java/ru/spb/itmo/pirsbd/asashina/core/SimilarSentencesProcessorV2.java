@@ -5,24 +5,27 @@ import java.util.BitSet;
 import java.util.List;
 import java.util.Set;
 
-import static ru.spb.itmo.pirsbd.asashina.utils.LSHUtils.*;
+import static ru.spb.itmo.pirsbd.asashina.utils.LshUtils.*;
 
-public class SimilarSentencesProcessorV2 {
+public final class SimilarSentencesProcessorV2 {
 
     private static final int DEFAULT_K_VALUE = 2;
     private static final int DEFAULT_BANDS_VALUE = 5;
     private static final int DEFAULT_RESOLUTION_VALUE = 10;
 
+    private final int k;
+    private final int bands;
+    private final int resolution;
     private final Set<String> sentences;
-    private final List<LSHV2.Candidates> candidateList = new ArrayList<>();
+    private final List<LshV2.Candidates> candidateList = new ArrayList<>();
 
-    private int k = DEFAULT_K_VALUE;
-    private int bands = DEFAULT_BANDS_VALUE;
-    private int resolution = DEFAULT_RESOLUTION_VALUE;
+    private boolean hasResult = false;
 
     public SimilarSentencesProcessorV2(Set<String> sentences) {
         this.sentences = sentences;
-        findCandidates();
+        this.k = DEFAULT_K_VALUE;
+        this.bands = DEFAULT_BANDS_VALUE;
+        this.resolution = DEFAULT_RESOLUTION_VALUE;
     }
 
     public SimilarSentencesProcessorV2(Set<String> sentences, int k, int resolution, int bands) {
@@ -30,10 +33,13 @@ public class SimilarSentencesProcessorV2 {
         this.k = k;
         this.resolution = resolution;
         this.bands = bands;
-        findCandidates();
     }
 
-    public List<LSHV2.Candidates> getFirstNSimilarSentences(int n) {
+    public List<LshV2.Candidates> getFirstNSimilarSentences(int n) {
+        if (!hasResult) {
+            findCandidates();
+            hasResult = true;
+        }
         return candidateList.subList(0, Math.min(n, candidateList.size()));
     }
 
@@ -54,11 +60,11 @@ public class SimilarSentencesProcessorV2 {
             signatures[i] = getSignatureV2(minhashArray, shinglesArray[i]);
         }
 
-        var lsh = new LSHV2(bands);
+        var lsh = new LshV2(bands);
         for (var signature : signatures) {
             lsh.addHash(signature);
         }
-        Set<LSHV2.Candidates> candidatePairs = lsh.checkCandidates();
+        Set<LshV2.Candidates> candidatePairs = lsh.checkCandidates();
         candidateList.addAll(candidatePairs);
     }
 

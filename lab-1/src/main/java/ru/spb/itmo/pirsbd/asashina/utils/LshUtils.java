@@ -7,7 +7,7 @@ import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class LSHUtils {
+public class LshUtils {
 
     private final static Random RANDOM = ThreadLocalRandom.current();
 

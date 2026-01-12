@@ -9,21 +9,23 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>23</maven.compiler.source>
-        <maven.compiler.target>23</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <commons-lang3.version>3.20.0</commons-lang3.version>
-        <jmh-core.version>1.37</jmh-core.version>
+        <jmh.version>1.37</jmh.version>
+        <jmh-maven-plugin.version>1.0.3</jmh-maven-plugin.version>
         <easy-random-core.version>5.0.0</easy-random-core.version>
         <fastutil.version>8.5.18</fastutil.version>
-        <junit-jupiter-engine.version>6.1.0-M1</junit-jupiter-engine.version>
+        <junit.version>6.1.0-M1</junit.version>
+        <commons-math3.version>3.6.1</commons-math3.version>
+        <assertj-core.version>4.0.0-M1</assertj-core.version>
+        <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.apache.commons</groupId>
-            <artifactId>commons-lang3</artifactId>
-            <version>${commons-lang3.version}</version>
+            <artifactId>commons-math3</artifactId>
+            <version>${commons-math3.version}</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.jeasy</groupId>
@@ -39,20 +41,68 @@
         <dependency>
             <groupId>org.openjdk.jmh</groupId>
             <artifactId>jmh-core</artifactId>
-            <version>${jmh-core.version}</version>
+            <version>${jmh.version}</version>
         </dependency>
         <dependency>
             <groupId>org.openjdk.jmh</groupId>
             <artifactId>jmh-generator-annprocess</artifactId>
-            <version>${jmh-core.version}</version>
+            <version>${jmh.version}</version>
         </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
-            <version>${junit-jupiter-engine.version}</version>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj-core.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+                <configuration>
+                    <source>23</source>
+                    <target>25</target>
+                    <release>23</release>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.openjdk.jmh</groupId>
+                            <artifactId>jmh-generator-annprocess</artifactId>
+                            <version>${jmh.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>com.baidu.maven</groupId>
+                <artifactId>jmh-maven-plugin</artifactId>
+                <version>${jmh-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <phase>integration-test</phase>
+                        <goals>
+                            <goal>jmh</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <forks>2</forks>
+                    <threads>1</threads>
+                    <mode>avgt</mode>
+                    <timeUnit>ms</timeUnit>
+                    <measurementIterations>10</measurementIterations>
+                    <warmupIterations>3</warmupIterations>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

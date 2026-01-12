@@ -5,13 +5,13 @@ import org.apache.commons.math3.util.Pair;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class LSHV1 {
+public class LshV1 {
 
     private final int bandsNumber;
     private final List<Map<String, List<Integer>>> buckets;
     private int counter;
 
-    public LSHV1(int bandsNumber) {
+    public LshV1(int bandsNumber) {
         this.bandsNumber = bandsNumber;
         this.buckets = new ArrayList<>();
         for (var i = 0; i < bandsNumber; i++) {

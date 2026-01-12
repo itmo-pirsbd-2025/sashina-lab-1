@@ -12,8 +12,7 @@ public class LSHProfilerV2 {
 
     private static final EasyRandom EASY_RANDOM = new EasyRandom(
             new EasyRandomParameters()
-                    .stringLengthRange(10, 300)
-                    .seed(new Date().getTime()));
+                    .stringLengthRange(10, 300));
 
     public static void main(String[] args) {
         Set<String> data = new HashSet<>();

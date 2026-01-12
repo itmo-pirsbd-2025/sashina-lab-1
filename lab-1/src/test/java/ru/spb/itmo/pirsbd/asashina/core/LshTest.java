@@ -4,9 +4,9 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.*;
 
-class LSHTest {
+class LshTest {
 
     private static final Set<String> TEST_DATA1 = Set.of(
             "Children in red shirts are playing in the leaves",
@@ -24,7 +24,7 @@ class LSHTest {
         var processor = new SimilarSentencesProcessorV1(TEST_DATA1);
 
         var result = processor.getFirstNSimilarSentences(2);
-        assertEquals(1, result.size());
+        assertThat(result).hasSize(1);
     }
 
     @Test
@@ -32,7 +32,7 @@ class LSHTest {
         var processor = new SimilarSentencesProcessorV1(TEST_DATA2);
 
         var result = processor.getFirstNSimilarSentences(2);
-        assertEquals(0, result.size());
+        assertThat(result).hasSize(0);
     }
 
     @Test
@@ -40,7 +40,7 @@ class LSHTest {
         var processor = new SimilarSentencesProcessorV2(TEST_DATA1);
 
         var result = processor.getFirstNSimilarSentences(2);
-        assertEquals(1, result.size());
+        assertThat(result).hasSize(1);
     }
 
     @Test
@@ -48,7 +48,7 @@ class LSHTest {
         var processor = new SimilarSentencesProcessorV2(TEST_DATA2);
 
         var result = processor.getFirstNSimilarSentences(2);
-        assertEquals(0, result.size());
+        assertThat(result).hasSize(0);
     }
 
 }
